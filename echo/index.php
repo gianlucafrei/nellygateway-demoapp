@@ -22,7 +22,11 @@
     <pre>
 <?php
 
-  echo $_SERVER['REQUEST_METHOD'] . ' ' . $_SERVER['REQUEST_URI'] . ' ' . $_SERVER['SERVER_PROTOCOL'] . '<br>';
+  function h($value) {
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+  }
+
+  echo h($_SERVER['REQUEST_METHOD']) . ' ' . h($_SERVER['REQUEST_URI']) . ' ' . h($_SERVER['SERVER_PROTOCOL']) . '<br>';
 
   function startsWith( $haystack, $needle ) {
     $length = strlen( $needle );
@@ -32,13 +36,15 @@
   $headers =  getallheaders();
   foreach($headers as $key=>$val){
 
+    $rendered = h($key) . ': ' . h($val);
+
     if(startsWith($key, "X-Nelly") or startsWith($key, "X-Proxy"))
     {
-      echo '<span class="nelly-header">' . $key . ': ' . $val . '</span><br>';
+      echo '<span class="nelly-header">' . $rendered . '</span><br>';
     }
     else
     {
-      echo '<span>' . $key . ': ' . $val . '</span><br>';
+      echo '<span>' . $rendered . '</span><br>';
     }
   }
 ?>
